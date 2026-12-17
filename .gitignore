@@ -1,0 +1,37 @@
+backend/.venv/
+backend/__pycache__/
+backend/.env
+frontend/node_modules/
+frontend/dist/
+backend/council.db
+
+# Local research/training artifacts
+training-data/
+training-runs/
+.venv-training/
+**/__pycache__/
+.venv-mlx/
+.cache/
+
+# Benchmark run outputs
+backend/math_bench/results/
+backend/smale_search/runs/
+
+# Generated Mathlib theorem index (rebuild: theorem_retrieval.py index)
+backend/lean/theorem-index.json
+
+# Local credentials, databases and private run artifacts
+.DS_Store
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.db.server.lock
+backend/spend_ledger.json
+backend/benchmarks/results/
+audit-results/
+docs/experience-*
+*.calibration.csv
+faithfulness_report*
+fb_claude*

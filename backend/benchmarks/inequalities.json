@@ -1,0 +1,114 @@
+[
+  {
+    "id": "amgm_two",
+    "difficulty": "easy",
+    "problem": "실수 a, b에 대해 2ab ≤ a² + b²임을 보이시오.",
+    "statement": "∀ a b : ℝ, a * b * 2 ≤ a ^ 2 + b ^ 2",
+    "proof": "by\n  intro a b\n  nlinarith [sq_nonneg (a - b)]"
+  },
+  {
+    "id": "half_sq_calc",
+    "difficulty": "easy",
+    "problem": "실수 a, b에 대해 ab ≤ (a² + b²)/2임을 calc 사슬로 보이시오.",
+    "statement": "∀ a b : ℝ, a * b ≤ (a ^ 2 + b ^ 2) / 2",
+    "proof": "by\n  intro a b\n  calc a * b = (a ^ 2 + b ^ 2) / 2 - (a - b) ^ 2 / 2 := by ring\n    _ ≤ (a ^ 2 + b ^ 2) / 2 := by nlinarith [sq_nonneg (a - b)]"
+  },
+  {
+    "id": "sq_sum_cross",
+    "difficulty": "easy",
+    "problem": "실수 x, y에 대해 x² + xy + y² ≥ 0임을 보이시오.",
+    "statement": "∀ x y : ℝ, 0 ≤ x ^ 2 + x * y + y ^ 2",
+    "proof": "by\n  intro x y\n  nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]"
+  },
+  {
+    "id": "quadratic_pos",
+    "difficulty": "easy",
+    "problem": "모든 실수 x에 대해 x² + x + 1 > 0임을 보이시오.",
+    "statement": "∀ x : ℝ, 0 < x ^ 2 + x + 1",
+    "proof": "by\n  intro x\n  nlinarith [sq_nonneg (2 * x + 1)]"
+  },
+  {
+    "id": "quartic_pos",
+    "difficulty": "medium",
+    "problem": "모든 실수 x에 대해 x⁴ - x² + 1 > 0임을 보이시오.",
+    "statement": "∀ x : ℝ, 0 < x ^ 4 - x ^ 2 + 1",
+    "proof": "by\n  intro x\n  nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg x]"
+  },
+  {
+    "id": "cauchy_two",
+    "difficulty": "medium",
+    "problem": "실수 a, b, c, d에 대해 (ac + bd)² ≤ (a² + b²)(c² + d²)임을 보이시오 (코시-슈바르츠).",
+    "statement": "∀ a b c d : ℝ, (a * c + b * d) ^ 2 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2)",
+    "proof": "by\n  intro a b c d\n  nlinarith [sq_nonneg (a * d - b * c)]"
+  },
+  {
+    "id": "abs_triangle",
+    "difficulty": "easy",
+    "problem": "실수 a, b에 대해 |a + b| ≤ |a| + |b|임을 보이시오 (삼각 부등식).",
+    "statement": "∀ a b : ℝ, |a + b| ≤ |a| + |b|",
+    "proof": "by\n  intro a b\n  exact abs_add a b"
+  },
+  {
+    "id": "abs_reverse_triangle",
+    "difficulty": "medium",
+    "problem": "실수 a, b에 대해 |a| - |b| ≤ |a - b|임을 보이시오 (역삼각 부등식).",
+    "statement": "∀ a b : ℝ, |a| - |b| ≤ |a - b|",
+    "proof": "by\n  intro a b\n  exact abs_sub_abs_le_abs_sub a b"
+  },
+  {
+    "id": "sq_monotone",
+    "difficulty": "easy",
+    "problem": "0 ≤ a ≤ b이면 a² ≤ b²임을 보이시오.",
+    "statement": "∀ a b : ℝ, 0 ≤ a → a ≤ b → a ^ 2 ≤ b ^ 2",
+    "proof": "by\n  intro a b ha hab\n  nlinarith"
+  },
+  {
+    "id": "self_add_inv",
+    "difficulty": "medium",
+    "problem": "x > 0이면 x + 1/x ≥ 2임을 보이시오.",
+    "statement": "∀ x : ℝ, 0 < x → 2 ≤ x + 1 / x",
+    "proof": "by\n  intro x hx\n  have hx0 : x ≠ 0 := ne_of_gt hx\n  rw [← sub_nonneg]\n  have key : x + 1 / x - 2 = (x - 1) ^ 2 / x := by\n    field_simp\n    ring\n  rw [key]\n  exact div_nonneg (sq_nonneg (x - 1)) (le_of_lt hx)"
+  },
+  {
+    "id": "pow_two_lower",
+    "difficulty": "medium",
+    "problem": "모든 자연수 n에 대해 n + 1 ≤ 2^n임을 보이시오.",
+    "statement": "∀ n : ℕ, n + 1 ≤ 2 ^ n",
+    "proof": "by\n  intro n\n  induction n with\n  | zero =>\n    simp\n  | succ k ih =>\n    rw [pow_succ]\n    omega"
+  },
+  {
+    "id": "nat_le_sq",
+    "difficulty": "easy",
+    "problem": "모든 자연수 n에 대해 n ≤ n²임을 보이시오.",
+    "statement": "∀ n : ℕ, n ≤ n ^ 2",
+    "proof": "by\n  intro n\n  induction n with\n  | zero =>\n    simp\n  | succ k ih =>\n    nlinarith [ih]"
+  },
+  {
+    "id": "sum_sq_double",
+    "difficulty": "easy",
+    "problem": "실수 a, b에 대해 (a + b)² ≤ 2(a² + b²)임을 보이시오.",
+    "statement": "∀ a b : ℝ, (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+    "proof": "by\n  intro a b\n  nlinarith [sq_nonneg (a - b)]"
+  },
+  {
+    "id": "three_cross_terms",
+    "difficulty": "medium",
+    "problem": "실수 a, b, c에 대해 ab + bc + ca ≤ a² + b² + c²임을 보이시오.",
+    "statement": "∀ a b c : ℝ, a * b + b * c + a * c ≤ a ^ 2 + b ^ 2 + c ^ 2",
+    "proof": "by\n  intro a b c\n  nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c)]"
+  },
+  {
+    "id": "min_le_average",
+    "difficulty": "medium",
+    "problem": "실수 a, b에 대해 min(a, b) ≤ (a + b)/2임을 보이시오.",
+    "statement": "∀ a b : ℝ, min a b ≤ (a + b) / 2",
+    "proof": "by\n  intro a b\n  rcases le_total a b with h | h\n  · rw [min_eq_left h]\n    linarith\n  · rw [min_eq_right h]\n    linarith"
+  },
+  {
+    "id": "ge_one_le_sq",
+    "difficulty": "easy",
+    "problem": "a ≥ 1이면 a ≤ a²임을 보이시오.",
+    "statement": "∀ a : ℝ, 1 ≤ a → a ≤ a ^ 2",
+    "proof": "by\n  intro a h\n  nlinarith"
+  }
+]

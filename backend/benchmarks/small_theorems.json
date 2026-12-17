@@ -1,0 +1,102 @@
+[
+  {
+    "id": "nat_add_zero",
+    "statement": "∀ n : ℕ, n + 0 = n",
+    "proof": "by\n  intro n\n  rfl"
+  },
+  {
+    "id": "nat_zero_add",
+    "statement": "∀ n : ℕ, 0 + n = n",
+    "proof": "by\n  intro n\n  omega"
+  },
+  {
+    "id": "nat_add_comm",
+    "statement": "∀ a b : ℕ, a + b = b + a",
+    "proof": "by\n  intro a b\n  omega"
+  },
+  {
+    "id": "nat_add_assoc",
+    "statement": "∀ a b c : ℕ, (a + b) + c = a + (b + c)",
+    "proof": "by\n  intro a b c\n  omega"
+  },
+  {
+    "id": "nat_le_succ",
+    "statement": "∀ n : ℕ, n ≤ n + 1",
+    "proof": "by\n  intro n\n  omega"
+  },
+  {
+    "id": "nat_lt_succ",
+    "statement": "∀ n : ℕ, n < n + 1",
+    "proof": "by\n  intro n\n  omega"
+  },
+  {
+    "id": "nat_le_add",
+    "statement": "∀ a b : ℕ, a ≤ a + b",
+    "proof": "by\n  intro a b\n  omega"
+  },
+  {
+    "id": "nat_mul_zero",
+    "statement": "∀ n : ℕ, n * 0 = 0",
+    "proof": "by\n  intro n\n  simp"
+  },
+  {
+    "id": "nat_mul_one",
+    "statement": "∀ n : ℕ, n * 1 = n",
+    "proof": "by\n  intro n\n  simp"
+  },
+  {
+    "id": "nat_mul_comm",
+    "statement": "∀ a b : ℕ, a * b = b * a",
+    "proof": "by\n  intro a b\n  ring"
+  },
+  {
+    "id": "nat_distribute",
+    "statement": "∀ a b c : ℕ, a * (b + c) = a * b + a * c",
+    "proof": "by\n  intro a b c\n  ring"
+  },
+  {
+    "id": "nat_square",
+    "statement": "∀ n : ℕ, (n + 1)^2 = n^2 + 2*n + 1",
+    "proof": "by\n  intro n\n  ring"
+  },
+  {
+    "id": "int_sub_self",
+    "statement": "∀ z : ℤ, z - z = 0",
+    "proof": "by\n  intro z\n  omega"
+  },
+  {
+    "id": "int_add_cancel",
+    "statement": "∀ a b : ℤ, a + b - b = a",
+    "proof": "by\n  intro a b\n  omega"
+  },
+  {
+    "id": "int_double",
+    "statement": "∀ z : ℤ, z + z = 2*z",
+    "proof": "by\n  intro z\n  ring"
+  },
+  {
+    "id": "real_square_nonneg",
+    "statement": "∀ x : ℝ, 0 ≤ x^2",
+    "proof": "by\n  intro x\n  positivity"
+  },
+  {
+    "id": "real_difference_squares",
+    "statement": "∀ a b : ℝ, (a+b)*(a-b) = a^2-b^2",
+    "proof": "by\n  intro a b\n  ring"
+  },
+  {
+    "id": "real_square_expansion",
+    "statement": "∀ a b : ℝ, (a+b)^2 = a^2+2*a*b+b^2",
+    "proof": "by\n  intro a b\n  ring"
+  },
+  {
+    "id": "nat_divides_double",
+    "statement": "∀ n : ℕ, 2 ∣ 2*n",
+    "proof": "by\n  intro n\n  exact ⟨n, rfl⟩"
+  },
+  {
+    "id": "nat_succ_sub",
+    "statement": "∀ n : ℕ, (n + 1) - n = 1",
+    "proof": "by\n  intro n\n  omega"
+  }
+]

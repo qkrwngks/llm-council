@@ -1,0 +1,7 @@
+# Optional CUDA training environment only. Do not install in the web app venv.
+torch
+transformers
+trl
+peft
+datasets
+accelerate

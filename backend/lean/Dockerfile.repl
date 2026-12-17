@@ -1,0 +1,14 @@
+# Persistent verifier: the Lean REPL (leanprover-community/repl) on top of the
+# verifier image, so a worker imports Mathlib once and then checks many files.
+# Built on council-lean:4.19.0 so the ~9GB Mathlib layer is reused, not rebuilt.
+#   docker build -f lean/Dockerfile.repl -t council-lean-repl:4.19.0 lean
+FROM council-lean:4.19.0
+USER root
+# Tag v4.19.0 pinned to its commit: the REPL must match the Lean toolchain exactly.
+RUN git clone https://github.com/leanprover-community/repl.git /opt/repl \
+    && cd /opt/repl && git checkout 3b27c8543a48444ffab4077f47526d91849cca3d \
+    && lake build repl \
+    && printf '{"cmd": "theorem t : 1 + 1 = 2 := rfl"}\n\n' | ./.lake/build/bin/repl \
+    && chmod -R a+rX /opt/repl
+WORKDIR /opt/mathlib
+CMD ["/opt/repl/.lake/build/bin/repl"]
